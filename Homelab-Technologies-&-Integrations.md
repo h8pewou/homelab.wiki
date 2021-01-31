@@ -30,3 +30,6 @@
       * VM **jumpbox**: Debian Linux with OpenSSH
       * VM **thelounge**: Debian Linux with thelounge and nginx
       * VM **webos-sslbump**: Ubuntu 18.04 LTS with Squid to provide web access to classic WebOS devices
+
+# Next
+* [Cluster Design](https://github.com/h8pewou/homelab/wiki/Homelab-Cluster-Design)
