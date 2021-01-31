@@ -1,3 +1,5 @@
+![Homelab Technologies Diagram](https://raw.githubusercontent.com/h8pewou/homelab/main/images/homelab_technologies.PNG)
+
 # Technologies & Integrations
 
 * **ravpower**: secondary _OpenWrt_ wifi router directly connected to the WAN Router. To be used when **bifrost** is unavailable. It has it's independent battery backup
