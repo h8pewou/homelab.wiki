@@ -1,4 +1,4 @@
-# Home automation physical assets
+# Homelab physical assets
 
 ## WAN
 * **pve**: Intel i5-7500T, 16 GB DDR4 RAM, 16 GB mSATA SSD, 500 GB SATA SSD, 500 GB SATA HDD, 2x Gigabit LAN, 1x 2.5 Gigabit LAN
