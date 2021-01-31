@@ -1,3 +1,5 @@
+![Homelab Assets Diagram](https://raw.githubusercontent.com/h8pewou/homelab/main/images/homelab_assets.PNG)
+
 # Homelab physical assets
 
 ## WAN
