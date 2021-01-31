@@ -17,6 +17,7 @@
   * Squid proxy
 * Containerized Plex Media Server instance (no HA required)
 * Low power consumption (~50 watts)
+* Optimize thermal design for tiny 14" rack
 * Low maintenance
 * Reliable backups
 
