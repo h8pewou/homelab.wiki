@@ -1,0 +1,1 @@
+![PVE Datacenter Dashboard](https://raw.githubusercontent.com/h8pewou/homelab/main/images/homelab_pve_cluster_dashboard.png)
