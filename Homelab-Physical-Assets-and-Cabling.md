@@ -18,3 +18,6 @@
   * Gbe **samsung_hubv3**: Samsung SmartThings Hub (v3)
   * Wifi **iPadCN**: Wall mounted iPad 5th generation
   * Wifi **LivingRmHomePod**: Homepod 1st generation
+
+# Next
+* [Technologies & Integrations](https://github.com/h8pewou/homelab/wiki/Homelab-Technologies-&-Integrations)
