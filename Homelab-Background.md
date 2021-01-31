@@ -25,7 +25,6 @@
 
 * Buy the minimum required hardware
 * Reuse existing hardware
-* Budget: $1000
 
 # Next
 * [Physical Assets and Cabling](https://github.com/h8pewou/homelab/wiki/Homelab-Physical-Assets-and-Cabling)
