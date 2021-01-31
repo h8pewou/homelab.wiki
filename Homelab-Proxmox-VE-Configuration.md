@@ -27,7 +27,7 @@ apt update && apt upgrade
 install all required packages:
 
 ``` bash
-apt install glusterfs-server glusterfs-client libelf-dev build-essential pve-headers-`uname -r`
+apt install apcupsd lm-sensors fancontrol glusterfs-server glusterfs-client libelf-dev build-essential pve-headers-`uname -r`
 ```
 
 
