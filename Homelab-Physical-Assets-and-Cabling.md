@@ -19,5 +19,8 @@
   * Wifi **iPadCN**: Wall mounted iPad 5th generation
   * Wifi **LivingRmHomePod**: Homepod 1st generation
 
+## Cooling & Power
+![Homelab Rack Cooling & Power Diagram](https://raw.githubusercontent.com/h8pewou/homelab/main/images/homelab_rack_cooling.PNG)
+
 # Next
 * [Technologies & Integrations](https://github.com/h8pewou/homelab/wiki/Homelab-Technologies-&-Integrations)
