@@ -17,6 +17,8 @@ Add:
 deb http://download.proxmox.com/debian buster pve-no-subscription
 ```
 
+> Visitors from the future: you have to update the repository to your Debian version (e.g., `deb http://download.proxmox.com/debian bullseye pve-no-subscription"`).
+
 Save and quit.
 
 Comment out the only line in the following file
