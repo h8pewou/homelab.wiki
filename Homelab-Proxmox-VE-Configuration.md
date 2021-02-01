@@ -1,4 +1,9 @@
 # Proxmox VE Configuration
+## Installation
+Use the [official image](https://www.proxmox.com/en/downloads/category/iso-images-pve).
+For best results, install to a separate root disk (a small SSD will do).
+> LVM may perform better than ZFS.
+
 ## Initial setup
 After the installation:
 
@@ -32,7 +37,8 @@ Add influx key and repository:
 
 ``` bash
 apt-get install apt-transport-https
-wget -qO- https://repos.influxdata.com/influxdb.key | apt-key add - && source /etc/os-release 
+wget -qO- https://repos.influxdata.com/influxdb.key | apt-key add - 
+source /etc/os-release
 test $VERSION_ID = "10" && echo "deb https://repos.influxdata.com/debian buster stable"
 tee /etc/apt/sources.list.d/influxdb.list
 apt-get update
