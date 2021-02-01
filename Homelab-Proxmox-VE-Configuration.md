@@ -50,7 +50,8 @@ systemctl enable telegraf
 Install further packages:
 
 ``` bash
-apt install apcupsd lm-sensors fancontrol glusterfs-server glusterfs-client unattended-upgrades apt-listchanges libelf-dev build-essential pve-headers-`uname -r`
+apt install apcupsd lm-sensors fancontrol glusterfs-server glusterfs-client\
+unattended-upgrades apt-listchanges libelf-dev build-essential pve-headers-`uname -r`
 ```
 
 Many of these may be optional for you, the following descriptions may help:
