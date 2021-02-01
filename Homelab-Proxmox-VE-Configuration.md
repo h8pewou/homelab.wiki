@@ -6,29 +6,61 @@ After the installation:
 vi /etc/apt/sources.list
 ```
 
-add:
+Add:
 
 ``` bash
 deb http://download.proxmox.com/debian buster pve-no-subscription
 ```
 
-comment out the only line in the following file
+Save and quit.
+
+Comment out the only line in the following file
 
 ``` bash
 vi /etc/apt/sources.list.d/pve-enterprise.list
 ```
 
-update repos and upgrade:
+Update repositories and upgrade:
 
 ``` bash
 apt update && apt upgrade
 ```
 
-install all required packages:
+Reboot if there was a new kernel installed.
+
+Add influx key and repository:
 
 ``` bash
-apt install apcupsd lm-sensors fancontrol glusterfs-server glusterfs-client libelf-dev build-essential pve-headers-`uname -r`
+apt-get install apt-transport-https
+wget -qO- https://repos.influxdata.com/influxdb.key | apt-key add - && source /etc/os-release 
+test $VERSION_ID = "10" && echo "deb https://repos.influxdata.com/debian buster stable"
+tee /etc/apt/sources.list.d/influxdb.list
+apt-get update
 ```
+
+> Visitors from the future: you have to update the repository to your Debian version (e.g., `test $VERSION_ID = "11" && echo "deb https://repos.influxdata.com/debian bullseye stable"`).
+
+Install and enable telegraf:
+
+``` bash
+apt-get install telegraf
+systemctl enable telegraf
+```
+
+Install further packages:
+
+``` bash
+apt install apcupsd lm-sensors fancontrol glusterfs-server glusterfs-client unattended-upgrades apt-listchanges libelf-dev build-essential pve-headers-`uname -r`
+```
+
+Many of these may be optional for you, the following descriptions may help:
+* **apcupsd**: APC UPS management daemon. This can ensure that a controlled shutdown is executed in case if you have prolonged power outage. Additionally we can also pull some power related metrics that can help with alerting and monitoring.
+* **lm-sensors**: read thermal metrics (e.g., temperature and fan speed).
+* **fancontrol**: utility to manually control fan speeds.
+* **glusterfs-server glusterfs-client**: clustered filesystem server and client packages. It's a must have if you plan to use glusterfs.
+* **unattended-upgrades**: automatic installation of security upgrades.
+* **apt-listchanges**: package change history notification tool
+* **libelf-dev build-essential pve-headers-\`uname -r\`**: required to build new kernel modules. You can skip these if all your hardware is supported out of the box.
 
 
 ![PVE Datacenter Dashboard](https://raw.githubusercontent.com/h8pewou/homelab/main/images/homelab_pve_cluster_dashboard.png)
