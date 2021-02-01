@@ -5,7 +5,7 @@ For best results, install root on a separate disk (a small SSD will do).
 > Note: LVM may perform better than ZFS.
 
 ## Initial setup
-After the installation:
+After the installation, login to your new PVE host via ssh and update the apt sources:
 
 ``` bash
 vi /etc/apt/sources.list
