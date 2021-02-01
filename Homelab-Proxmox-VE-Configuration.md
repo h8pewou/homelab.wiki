@@ -1,8 +1,8 @@
 # Proxmox VE Configuration
 ## Installation
 Use the [official image](https://www.proxmox.com/en/downloads/category/iso-images-pve).
-For best results, install to a separate root disk (a small SSD will do).
-> LVM may perform better than ZFS.
+For best results, install root on a separate disk (a small SSD will do).
+> Note: LVM may perform better than ZFS.
 
 ## Initial setup
 After the installation:
