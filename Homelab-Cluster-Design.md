@@ -1,7 +1,7 @@
 ![Homelab Cluster Design Diagram](https://raw.githubusercontent.com/h8pewou/homelab/main/images/homelab_cluster.PNG)
 
 # Corosync
-## Create a two node cluster
+## Create a two node PVE cluster
 Use one of the following URLs to create a two node cluster:
 * [Official instructions](https://pve.proxmox.com/wiki/Cluster_Manager)
 * [Serve The Home instructions](https://www.servethehome.com/building-a-proxmox-ve-lab-part-2-deploying/)
@@ -9,7 +9,9 @@ Use one of the following URLs to create a two node cluster:
 A two node cluster is not highly available. Simple glitches could lead to losing quorum a.k.a. a split brain situation. You want to have an uneven number of nodes. A cost effective solution is to use corosync's quorum device solution.
 Once your two node cluster is up and running, follow these instructions: 
 * [https://pve.proxmox.com/wiki/Cluster_Manager#_corosync_external_vote_support](https://pve.proxmox.com/wiki/Cluster_Manager#_corosync_external_vote_support)
+
 Here is a TLDR version:
+
 On the external device:
 ```bash
 apt install corosync-qnetd
