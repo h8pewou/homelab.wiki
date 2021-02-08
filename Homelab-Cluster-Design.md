@@ -9,16 +9,29 @@ Use one of the following URLs to create a two node cluster:
 A two node cluster is not highly available. Simple glitches could lead to losing quorum a.k.a. a split brain situation. You want to have an uneven number of nodes. A cost effective solution is to use corosync's quorum device solution.
 Once your two node cluster is up and running, follow these instructions: 
 * [https://pve.proxmox.com/wiki/Cluster_Manager#_corosync_external_vote_support](https://pve.proxmox.com/wiki/Cluster_Manager#_corosync_external_vote_support)
+Here is a TLDR version:
+On the external device:
+```bash
+apt install corosync-qnetd
+```
+On all cluster nodes:
+``` bash
+apt install corosync-qdevice
+```
+On one of the cluster nodes:
+``` bash
+pvecm qdevice setup <QDEVICE IP ADDRESS>
+```
 
 # Gluster
 ## Before you begin
 Setting up gluster for home use is very simple as long as you understand the following limitations:
-* Gigabit shared connections may compromise the performance of your cluster file system. Dedicated multigig netowrking is strongly recommended. I've used a dedicated 2.5Gbe connection. To stay within the budget this had to be via USB 3. This still provides acceptable performance for home use, peaking around 300 MB/s. ![Multigig Peak](https://raw.githubusercontent.com/h8pewou/homelab/main/images/homelab_multigig_peak.png)
+* Gigabit shared connections may compromise the performance of your cluster file system. Dedicated multigig netowrking is strongly recommended. I've used a dedicated 2.5Gbe connection. To stay within the budget this had to be via USB 3. This still provides acceptable performance for home use, peaking around 300 MB/s. <img src="https://raw.githubusercontent.com/h8pewou/homelab/main/images/homelab_multigig_peak.png" width="600">
 * The instructions provided in this wiki will not scale very well.
 * Rebalancing will take a long time (minutes-hours), even if you use multiple threads.
 
 ## Get started
-###Execute on all Proxmox VE nodes:
+### Execute on all Proxmox VE nodes:
 Use fdisk -l to pick the right disk. This tutorial will use /dev/sda, you may need to change that.
 ``` bash
 fdisk -l
@@ -97,7 +110,7 @@ Example:
 192.168.84.86 nexbox
 ```
 
-## Execute on one of the nodes
+### Execute on one of the nodes
 > TODO: Add thin arbiter instructions.
 Do you have your new filesystem mounted on both of the nodes? If yes, execute the following commands on one of them:
 ``` bash
@@ -122,4 +135,4 @@ There are no active volume tasks
 
 Further reading: [A 'Thin Arbiter' for glusterfs replication](https://archive.fosdem.org/2020/schedule/event/sds_gluster_thin_arbiter/attachments/slides/4110/export/events/attachments/sds_gluster_thin_arbiter/slides/4110/gluster_thin_arbiter_fosdem_2020.pdf) by [Ravishankar N](https://twitter.com/itisravi).
 
-## Repeat these if you want to create further GlusterFS volumes
+### Repeat these if you want to create further GlusterFS volumes
