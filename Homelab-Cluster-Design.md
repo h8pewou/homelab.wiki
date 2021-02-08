@@ -12,7 +12,7 @@ Once your two node cluster is up and running, follow these instructions:
 
 Here is a TLDR version:
 
-On the external device:
+On the Arbiter device:
 ```bash
 apt install corosync-qnetd
 ```
