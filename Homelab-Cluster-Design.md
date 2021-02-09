@@ -171,6 +171,10 @@ Login to a PVE cluster node. Click yon **Datacenter** in the left. Select **Stor
 * Enable: Checked
 
 Example:
-![Add PVE GlusterFS Volume](https://raw.githubusercontent.com/h8pewou/homelab/main/images/homelab_pve_gluster_volume.png)
+<p align="center">
+  <img src="https://raw.githubusercontent.com/h8pewou/homelab/main/images/homelab_pve_gluster_volume.png">
+</p>
+Once completed, you should see your first GlusterFS volume added to your PVE cluster. 
+**Congratulations!** It's time to create your first virtual machine on it:
 
-Once completed, you should see your first GlusterFS volume added to your PVE cluster. Congratulation! It's time to create your new virtual machine on it!
+# Create PVE Cluster High Availability Groups
