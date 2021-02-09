@@ -165,9 +165,9 @@ Further reading: [A 'Thin Arbiter' for glusterfs replication](https://archive.fo
 ### Repeat these if you want to create further GlusterFS volumes
 
 ## Add your GlusterFS volume to Proxmox VE
-Login to a PVE cluster node. Click yon **Datacenter** in the left. Select **Storage** under Datacenter. Click **Add** and select **GlusterFS**. Populate the following fields, then click **Add**:
+Login to a PVE cluster node. Click on **Datacenter** in the left. Select **Storage** under Datacenter. Click **Add** and select **GlusterFS**. Populate the following fields, then click **Add**:
 
-* ID: gluster_ssd0 _<-- this is how its going to be referenced in PVE, it does not have to match the volume name_
+* ID: gluster_ssd0 _<-- this is how its going to be referenced under PVE storages, it does not have to match the volume name_
 * Server: pve-storage
 * Second Server: pve-lite-storage
 * Volume name: gluster_ssd0
@@ -182,6 +182,16 @@ Example:
 
 Once completed, you should see your first GlusterFS volume added to your PVE cluster. 
 
-**Congratulations!** It's time to create your first virtual machine on it:
+# Create a PVE Cluster High Availability Group
+Login to a PVE cluster node. Click on **Datacenter** in the left. Expand **HA** and click on **Groups**. Click **Create** in Groups and then name your HA group in **ID**. You will need to select your PVE nodes (at least two). 
 
-# Create PVE Cluster High Availability Groups
+Official descriptions for the remaining options:
+
+* nofailback: <boolean> (default = 0
+  * The CRM tries to run services on the node with the highest priority. If a node with higher priority comes online, the CRM migrates the service to that node. Enabling nofailback prevents that behavior.
+* restricted: <boolean> (default = 0)
+  * Resources bound to restricted groups may only run on nodes defined by the group. The resource will be placed in the stopped state if no group node member is online. Resources on unrestricted groups may run on any cluster node if all group members are offline, but they will migrate back as soon as a group member comes online. One can implement a preferred node behavior using an unrestricted group with only one member.
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/h8pewou/homelab/main/images/homelab_pve_ha_group.png">
+</p>
