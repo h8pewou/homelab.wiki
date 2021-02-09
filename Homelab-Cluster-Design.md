@@ -9,7 +9,7 @@ Use one of the following URLs to create a two node cluster:
 ## Add a quorum device
 A two node cluster is not highly available. Simple glitches could lead to losing quorum a.k.a. a split brain situation. You want to have an uneven number of nodes. A cost effective solution is to use corosync's quorum device solution.
 Once your two node cluster is up and running, follow these instructions: 
-* [https://pve.proxmox.com/wiki/Cluster_Manager#_corosync_external_vote_support](https://pve.proxmox.com/wiki/Cluster_Manager#_corosync_external_vote_support)
+* [Corosync External Vote Support](https://pve.proxmox.com/wiki/Cluster_Manager#_corosync_external_vote_support)
 
 **TLDR** version:
 
@@ -30,14 +30,13 @@ pvecm qdevice setup <QDEVICE IP ADDRESS>
 ## Before you begin
 Setting up gluster for home use is very simple as long as you understand the following limitations:
 * Gigabit shared connections may compromise the performance of your cluster file system. Dedicated multigig netowrking is strongly recommended. I've used a dedicated 2.5Gbe connection. To stay within the budget this had to be via USB 3. This still provides acceptable performance for home use, peaking around 300 MB/s. <img src="https://raw.githubusercontent.com/h8pewou/homelab/main/images/homelab_multigig_peak.png" width="600">
-* The instructions provided in this wiki will not scale very well.
 * Self healing will take a long time, even if you use multiple threads (see instructions below).
+* The instructions below will not setup any redundancy besides the replication in GlusterFS. In this configuration, two failing disks in the same volume will lead to data loss. You can tackle this by adding more disks and using RAID as an example.
+  * Alternatively you can also add more cluster nodes (with more disks) to further improve availability and reduce the chance of data loss. Having three nodes also negates the need of an arbiter machine, thus making the setup more straightforward for both PVE and Gluster. 
+  * These setups can be wildly different from the one described below. I strongly recommend you to read and understand the [Setting up GlusterFS Volumes](https://docs.gluster.org/en/latest/Administrator-Guide/Setting-Up-Volumes/) page.
 
-## Get started
+## Create a GlusterFS volume
 ### Execute on all Proxmox VE nodes:
-#### Before you start
-The instructions below will not use any redundancy besides the replication in GlusterFS. Two failing disks in the same volume will lead to data loss. You can tackle this by adding more disks and using RAID as an example. Alternatively you can also add more cluster nodes (with more disks) to further improve availability and reduce the chance of data loss. Having three nodes also negates the need of an arbiter machine, thus making the setup more straightforward for both PVE and Gluster. 
-These setups can be wildly different from the one described below. I strongly recommend you to read and understand the [Setting up GlusterFS Volumes](https://docs.gluster.org/en/latest/Administrator-Guide/Setting-Up-Volumes/) page.
 
 #### Partition your target disk
 Use fdisk -l to pick the right disk. This tutorial will use /dev/sda, you may need to change that.
