@@ -158,3 +158,5 @@ If you need further tuning to speed up self healing, head over to: [What is the 
 Further reading: [A 'Thin Arbiter' for glusterfs replication](https://archive.fosdem.org/2020/schedule/event/sds_gluster_thin_arbiter/attachments/slides/4110/export/events/attachments/sds_gluster_thin_arbiter/slides/4110/gluster_thin_arbiter_fosdem_2020.pdf) by [Ravishankar N](https://twitter.com/itisravi).
 
 ### Repeat these if you want to create further GlusterFS volumes
+
+## Add your GlusterFS volume to Proxmox VE
