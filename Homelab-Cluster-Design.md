@@ -1,6 +1,7 @@
+# High level design
 ![Homelab Cluster Design Diagram](https://raw.githubusercontent.com/h8pewou/homelab/main/images/homelab_cluster.PNG)
 
-# Corosync
+# Corosync configuration steps
 ## Create a two node PVE cluster
 Use one of the following URLs to create a two node cluster:
 * [Official instructions](https://pve.proxmox.com/wiki/Cluster_Manager)
@@ -10,7 +11,7 @@ A two node cluster is not highly available. Simple glitches could lead to losing
 Once your two node cluster is up and running, follow these instructions: 
 * [https://pve.proxmox.com/wiki/Cluster_Manager#_corosync_external_vote_support](https://pve.proxmox.com/wiki/Cluster_Manager#_corosync_external_vote_support)
 
-Here is a TLDR version:
+**TLDR** version:
 
 On the Arbiter device:
 ```bash
@@ -25,15 +26,20 @@ On one of the cluster nodes:
 pvecm qdevice setup <QDEVICE IP ADDRESS>
 ```
 
-# Gluster
+# Gluster configuration steps
 ## Before you begin
 Setting up gluster for home use is very simple as long as you understand the following limitations:
 * Gigabit shared connections may compromise the performance of your cluster file system. Dedicated multigig netowrking is strongly recommended. I've used a dedicated 2.5Gbe connection. To stay within the budget this had to be via USB 3. This still provides acceptable performance for home use, peaking around 300 MB/s. <img src="https://raw.githubusercontent.com/h8pewou/homelab/main/images/homelab_multigig_peak.png" width="600">
 * The instructions provided in this wiki will not scale very well.
-* Rebalancing will take a long time (minutes-hours), even if you use multiple threads.
+* Self healing will take a long time, even if you use multiple threads (see instructions below).
 
 ## Get started
 ### Execute on all Proxmox VE nodes:
+#### Before you start
+The instructions below will not use any redundancy besides the replication in GlusterFS. Two failing disks in the same volume will lead to data loss. You can tackle this by adding more disks and using RAID as an example. Alternatively you can also add more cluster nodes (with more disks) to further improve availability and reduce the chance of data loss. Having three nodes also negates the need of an arbiter machine, thus making the setup more straightforward for both PVE and Gluster. 
+These setups can be wildly different from the one described below. I strongly recommend you to read and understand the [Setting up GlusterFS Volumes](https://docs.gluster.org/en/latest/Administrator-Guide/Setting-Up-Volumes/) page.
+
+#### Partition your target disk
 Use fdisk -l to pick the right disk. This tutorial will use /dev/sda, you may need to change that.
 ``` bash
 fdisk -l
@@ -44,7 +50,7 @@ Use fdisk to delete all partitions from the disk:
 ``` bash
 fdisk /dev/sda
 ```
-Enter **b** until you get rid of all existing partitions and then enter **w**.
+Enter **d** until you get rid of all existing partitions and then enter **w**.
 
 Alternatively, zero the first 40M of the disk for good measure:
 ``` bash
@@ -71,10 +77,13 @@ Device     Start       End   Sectors   Size Type
 /dev/sda1   2048 937703054 937701007 447.1G Linux filesystem
 ```
 
-Once you have your new partition, use mkfs.xfs to create your new filesystem:
+#### Create a new filesystem on your partition
+
+Once you have your new partition, use mkfs.xfs to create a new filesystem:
 ``` bash
 mkfs.xfs -f -i size=512 -L gluster_ssd0 /dev/sda1
 ```
+#### Mount the new filesystem
 
 Now that you have your new filesystem, add a new entry to your fstab and get it mounted:
 Get your partitions UUID
@@ -98,6 +107,9 @@ Create a directory for your ne mount point and then mount it:
 mkdir -p /gluster/ssd0
 mount /gluster/ssd0
 ```
+
+#### Ensure that you have the storage IP addresses added to your hosts file
+
 Add your storage network IP addresses with unique host names to your hosts file:
 ``` bash
 vi /etc/hosts
@@ -134,6 +146,13 @@ Task Status of Volume gluster_ssd0
 ------------------------------------------------------------------------------
 There are no active volume tasks
 ```
+
+You may also want to set the self healing daemon max threads to more than 1. Here is an example for 4 threads:
+``` bash
+gluster volume set gluster_ssd0 cluster.shd-max-threads 4
+```
+If you need further tuning to speed up self healing, head over to: [What is the best method to improve self heal performance on replicated or disperse volumes on Red Hat Gluster Storage? ](https://access.redhat.com/solutions/882233)
+> Failing to do this will result in (dramatically) longer self healing duration.
 
 Further reading: [A 'Thin Arbiter' for glusterfs replication](https://archive.fosdem.org/2020/schedule/event/sds_gluster_thin_arbiter/attachments/slides/4110/export/events/attachments/sds_gluster_thin_arbiter/slides/4110/gluster_thin_arbiter_fosdem_2020.pdf) by [Ravishankar N](https://twitter.com/itisravi).
 
