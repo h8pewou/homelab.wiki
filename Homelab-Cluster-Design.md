@@ -160,3 +160,14 @@ Further reading: [A 'Thin Arbiter' for glusterfs replication](https://archive.fo
 ### Repeat these if you want to create further GlusterFS volumes
 
 ## Add your GlusterFS volume to Proxmox VE
+Login to a PVE cluster node. Click yon **Datacenter** in the left. Select **Storage** under Datacenter. Click **Add** and select **GlusterFS**. Populate the following fields, then click **Add**:
+
+* ID: gluster_ssd0 _<-- this is how its going to be referenced in PVE, it does not have to match the volume name_
+* Server: pve-storage
+* Second Server: pve-lite-storage
+* Volume name: gluster_ssd0
+* Content: _select all relevant entries (select all if unsure)_
+* Nodes: All (no restrictions)
+* Enable: Checked
+
+
