@@ -18,7 +18,7 @@
       * VM **hassio**: Home Assistant OS in a VM with the following major components:
         * MariaDB for short term data storage
         * Mosquitto MQTT
-        * Open Z-Wave to manage the Z-Wave mesh network using the Z-Wave Controller
+        * Z-Wave JS to manage the Z-Wave mesh network using the Z-Wave Controller
     * **unrestricted**: a Proxmox HA group with both of the nodes (no priority)
       * VM **bifrost**: Debian Linux with nftables (firewall + NAT), Suricata (IDS/IPS), and dnsmasq (DNS, DHCP, Ad/Tracking Block)
       * VM **dockerhost**: Debian Linux with docker containers
