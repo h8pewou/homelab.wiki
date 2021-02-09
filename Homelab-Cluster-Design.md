@@ -182,7 +182,16 @@ Example:
 
 Once completed, you should see your first GlusterFS volume added to your PVE cluster. 
 
-# Create a PVE Cluster High Availability Group
+# Create Highly Available Virtual Machines
+
+## Ensure that your VM is created or migrated to your GlusterFS volume
+Creating a VM is straightforward, just select a GlusterFS volume during the initial wizard. Moving an existing VM is very simple as well, select the disk under **Hardware** and click **Move disk**, then select your GlusterFS volume.
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/h8pewou/homelab/main/images/homelab_pve_vm_on_glusterfs.png">
+</p>
+ 
+## Create a PVE Cluster High Availability Group
 Login to a PVE cluster node. Click on **Datacenter** in the left. Expand **HA** and click on **Groups**. Click **Create** in Groups and then name your HA group in **ID**. You will need to select your PVE nodes (at least two). 
 
 Official descriptions for the remaining options:
@@ -195,3 +204,25 @@ Official descriptions for the remaining options:
 <p align="center">
   <img src="https://raw.githubusercontent.com/h8pewou/homelab/main/images/homelab_pve_ha_group.png">
 </p>
+
+## Add a virtual machine to the High Availability group:
+Login to a PVE cluster node. Click on **Datacenter** in the left. Select **HA** and click **Add** under Resources.
+
+* VM: <VM ID> _typically 3 digits (e.g., 100)_
+* Group: amazing_group _your HA group you just created_
+* Comments: _it's a good practice to add the name of your VM here, thank me later_
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/h8pewou/homelab/main/images/homelab_pve_ha_add_vm.png">
+</p>
+
+At this point you will want to learn more about the remainder of the options [here](https://pve.proxmox.com/pve-docs/chapter-ha-manager.html#_configuration). Understanding the states may be the most important to operate your cluster:
+
+* started
+  * The CRM tries to start the resource. Service state is set to started after successful start. On node failures, or when start fails, it tries to recover the resource. If everything fails, service state it set to error.
+* stopped
+  * The CRM tries to keep the resource in stopped state, but it still tries to relocate the resources on node failures.
+* disabled
+  * The CRM tries to put the resource in stopped state, but does not try to relocate the resources on node failures. The main purpose of this state is error recovery, because it is the only way to move a resource out of the error state.
+* ignored
+  * The resource gets removed from the manager status and so the CRM and the LRM do not touch the resource anymore. All Proxmox VE API calls affecting this resource will be executed, directly bypassing the HA stack. CRM commands will be thrown away while there source is in this state. The resource will not get relocated on node failures. 
