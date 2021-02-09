@@ -10,7 +10,6 @@
     * **pve**: high performance Proxmox VE cluster node
       * glusterd: glusterfs service
       * apcupsd: service on pve-lite connected to nexbox via the network
-      * CT **mediabox**: Debian Linux with a small Plex library
     * **pve-lite**: standard Proxmox VE cluster node
       * glusterd: glusterfs service
       * apcupsd: service on pve-lite connected to nexbox via the network
@@ -30,6 +29,7 @@
       * VM **jumpbox**: Debian Linux with OpenSSH
       * VM **thelounge**: Debian Linux with thelounge and nginx
       * VM **webos-sslbump**: Ubuntu 18.04 LTS with Squid to provide web access to classic WebOS devices
+      * VM **mediabox**: Debian Linux with a small Plex library
 
 # Next
 * [Cluster Design](https://github.com/h8pewou/homelab/wiki/Homelab-Cluster-Design)
