@@ -31,7 +31,12 @@ pvecm qdevice setup <QDEVICE IP ADDRESS>
 # Gluster configuration steps
 ## Before you begin
 Setting up gluster for home use is very simple as long as you understand the following limitations:
-* Gigabit shared connections may compromise the performance of your cluster file system. Dedicated multigig netowrking is strongly recommended. I've used a dedicated 2.5Gbe connection. To stay within the budget this had to be via USB 3. This still provides acceptable performance for home use, peaking around 300 MB/s. <img src="https://raw.githubusercontent.com/h8pewou/homelab/main/images/homelab_multigig_peak.png" width="600">
+* Gigabit shared connections may compromise the performance of your cluster file system. Dedicated multigig netowrking is strongly recommended. I've used a dedicated 2.5Gbe connection. To stay within the budget this had to be via USB 3. This still provides acceptable performance for home use, peaking around 300 MB/s.
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/h8pewou/homelab/main/images/homelab_multigig_peak.png" width="600">
+</p>
+
 * Self healing will take a long time, even if you use multiple threads (see instructions below).
 * The instructions below will not setup any redundancy besides the replication in GlusterFS. In this configuration, two failing disks in the same volume will lead to data loss. You can tackle this by adding more disks and using RAID as an example.
   * Alternatively you can also add more cluster nodes (with more disks) to further improve availability and reduce the chance of data loss. Having three nodes also negates the need of an arbiter machine, thus making the setup more straightforward for both PVE and Gluster. 
@@ -174,7 +179,9 @@ Example:
 <p align="center">
   <img src="https://raw.githubusercontent.com/h8pewou/homelab/main/images/homelab_pve_gluster_volume.png">
 </p>
+
 Once completed, you should see your first GlusterFS volume added to your PVE cluster. 
+
 **Congratulations!** It's time to create your first virtual machine on it:
 
 # Create PVE Cluster High Availability Groups
