@@ -35,6 +35,10 @@ apt update && apt upgrade
 
 Reboot if there was a new kernel installed.
 
+## Install Telegraf
+
+> Skip these steps if you do not plan to use Grafana and the TICK stack. 
+
 Add influx key and repository:
 
 ``` bash
@@ -54,6 +58,11 @@ Install and enable telegraf:
 apt-get install telegraf
 systemctl enable telegraf
 ```
+
+## Enable InfluxDB metrics
+> TODO
+
+## Optional packages
 
 Install further packages:
 
