@@ -7,11 +7,13 @@ Use one of the following URLs to create a two node cluster:
 * [Official instructions](https://pve.proxmox.com/wiki/Cluster_Manager)
 * [Serve The Home instructions](https://www.servethehome.com/building-a-proxmox-ve-lab-part-2-deploying/)
 ## Add a quorum device
-A two node cluster is not highly available. Simple glitches could lead to losing quorum a.k.a. a split brain situation. You want to have an uneven number of nodes. A cost effective solution is to use corosync's quorum device solution.
+A two node cluster is not highly available. Simple glitches could lead to losing quorum a.k.a. a split brain situation. You want to have an uneven number of nodes. A cost effective solution is to use a corosync quorum device.
 Once your two node cluster is up and running, follow these instructions: 
 * [Corosync External Vote Support](https://pve.proxmox.com/wiki/Cluster_Manager#_corosync_external_vote_support)
 
 **TLDR** version:
+
+> Reading the documentation and understanding the quorum device limitations can save you from a lot of headache. 
 
 On the Arbiter device:
 ```bash
