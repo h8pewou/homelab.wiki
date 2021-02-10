@@ -9,7 +9,7 @@ Use one of the following URLs to create a two node cluster:
 
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/h8pewou/homelab/main/images/homelab_pve_cluster_dashboard.png>
+  <img src="https://raw.githubusercontent.com/h8pewou/homelab/main/images/homelab_pve_cluster_dashboard.png">
   PVE Cluster Dashboard
 </p>
 
