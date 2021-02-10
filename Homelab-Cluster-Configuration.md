@@ -6,6 +6,13 @@
 Use one of the following URLs to create a two node cluster:
 * [Official instructions](https://pve.proxmox.com/wiki/Cluster_Manager)
 * [Serve The Home instructions](https://www.servethehome.com/building-a-proxmox-ve-lab-part-2-deploying/)
+
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/h8pewou/homelab/main/images/homelab_pve_cluster_dashboard.png>
+  PVE Cluster Dashboard
+</p>
+
 ## Add a quorum device
 A two node cluster is not highly available. Simple glitches could lead to losing quorum a.k.a. a split brain situation. You want to have an uneven number of nodes. A cost effective solution is to use a corosync quorum device.
 Once your two node cluster is up and running, follow these instructions: 
