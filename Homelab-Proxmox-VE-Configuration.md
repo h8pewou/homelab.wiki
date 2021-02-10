@@ -71,7 +71,8 @@ Login to a PVE cluster node (i.e. the PVE instance which you will use to create 
 * Port: 8089
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/h8pewou/homelab/main/images/homelab_pve_metric_server.png">
+  <img src="https://raw.githubusercontent.com/h8pewou/homelab/main/images/homelab_pve_metric_server.png"><br \>
+  PVE InfluxDB Metric Server Setup
 </p>
 
 ## Optional packages
