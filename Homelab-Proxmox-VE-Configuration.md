@@ -53,6 +53,91 @@ Many of these may be optional for you, the following descriptions may help:
 * **apt-listchanges**: package change history notification tool
 * **libelf-dev build-essential pve-headers-\`uname -r\`**: required to build new kernel modules. You can skip these if all your hardware is supported out of the box.
 
+## Install Realtek 2.5G Ethernet driver
+
+> Skip this step if you do not use this hardware.
+
+> If you are using anything other than r8156 (Vendor ID **0bda** and Product ID **8156**) please follow instructions from [here](https://www.pcsuggest.com/install-rtl8153-driver-linux/).
+
+Install packages required to build the kernel if you have not done so already in the previous step:
+``` bash
+apt-get install libelf-dev build-essential pve-headers-`uname -r`
+```
+
+Get the latest driver [from Realtek](https://www.realtek.com/en/component/zoo/category/network-interface-controllers-10-100-1000m-gigabit-ethernet-usb-3-0-software).
+
+``` bash
+wget https://realtek-download.com/wp-content/uploads/2020/10/r8152.53.56-2.14.0.tar
+tar xvf r8152.53.56-2.14.0.tar 
+cd r8152-2.14.0/
+```
+> Note: version numbers may differ.
+
+Build the kernel module:
+``` bash
+make -j2
+```
+
+Verify the new module:
+``` bash
+modinfo ./r8152.ko
+```
+
+If everything looks fine, install the module:
+``` bash
+make install
+```
+
+Update the kernel module dependency file:
+``` bash
+depmod -a
+```
+
+
+Create a new file in modeprobe.d:
+```bash
+vi /etc/modprobe.d/rtl_usb.conf
+```
+
+Add this line and save it:
+```
+alias usb:v0bdap8156d*dc*dsc*dp*ic*isc*ip*in* r8152
+```
+> Vendor ID and Product ID may differ if using a different Realtek device.
+
+Update the kernel module dependency file:
+``` bash
+depmod -a
+```
+
+Blacklist the cdc_ether module by editing the following file:
+``` bash
+vi /etc/modprobe.d/blacklist.conf
+```
+
+And adding this line:
+```
+blacklist cdc_ether
+```
+
+Disable USB autosuspend using Grub by editing the following file:
+``` bash
+vi /etc/default/grub
+```
+
+Ensure that the GRUB_CMDLINE_LINUX_DEFAULT value contains usbcore.autosuspend=-1. As an example:
+```
+GRUB_CMDLINE_LINUX_DEFAULT="usbcore.autosuspend=-1 quiet"
+```
+
+Update grub and initramfs and if everything went well, reboot the machine:
+``` bash
+update-grub
+update-initramfs -v -u
+shutdown -r now
+```
+
+
 ## Install Telegraf
 
 > Skip these steps if you do not plan to use Grafana and the TICK stack. 
