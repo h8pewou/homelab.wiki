@@ -56,6 +56,7 @@ Many of these may be optional for you, the following descriptions may help:
 ## Install Telegraf
 
 > Skip these steps if you do not plan to use Grafana and the TICK stack. 
+> You need an existing InfluxDB instance for this to work.
 
 ### Add influx key and repository
 
@@ -137,6 +138,7 @@ systemctl status telegraf
 ## Enable InfluxDB metrics
 
 > Skip these steps if you do not plan to use InfluxDB. 
+> You need an existing InfluxDB instance for this to work.
 
 Login to a PVE cluster node (i.e. the PVE instance which you will use to create the cluster). Click on **Datacenter** on the left and then click **Metric Server**. Click **Add** and then select **InfluxDB**.
 
