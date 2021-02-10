@@ -31,7 +31,7 @@ pvecm qdevice setup <QDEVICE IP ADDRESS>
 # Gluster configuration steps
 ## Before you begin
 Setting up gluster for home use is very simple as long as you understand the following limitations:
-* Gigabit shared connections may compromise the performance of your cluster file system. Dedicated multigig netowrking is strongly recommended. I've used a dedicated 2.5Gbe connection. To stay within the budget this had to be via USB 3. This still provides acceptable performance for home use, peaking around 300 MB/s.
+* Gigabit shared connections may compromise the performance of your cluster file system. Dedicated multigig netowrking is strongly recommended. I've used a dedicated 2.5Gbe connection. To stay within the budget this had to be connected via USB 3. This is generally not recommended. Having that said, this still provides acceptable performance for home use, peaking around 300 MB/s.
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/h8pewou/homelab/main/images/homelab_multigig_peak.png" width="600">
@@ -165,7 +165,7 @@ Further reading: [A 'Thin Arbiter' for glusterfs replication](https://archive.fo
 ### Repeat these if you want to create further GlusterFS volumes
 
 ## Add your GlusterFS volume to Proxmox VE
-Login to a PVE cluster node. Click on **Datacenter** in the left. Select **Storage** under Datacenter. Click **Add** and select **GlusterFS**. Populate the following fields, then click **Add**:
+Login to a PVE cluster node. Click on **Datacenter** on the left. Select **Storage** under Datacenter. Click **Add** and select **GlusterFS**. Populate the following fields, then click **Add**:
 
 * ID: gluster_ssd0 _<-- this is how its going to be referenced under PVE storages, it does not have to match the volume name_
 * Server: pve-storage
@@ -192,7 +192,7 @@ Creating a VM is straightforward, just select a GlusterFS volume during the init
 </p>
  
 ## Create a PVE Cluster High Availability Group
-Login to a PVE cluster node. Click on **Datacenter** in the left. Expand **HA** and click on **Groups**. Click **Create** in Groups and then name your HA group in **ID**. You will need to select your PVE nodes (at least two). 
+Login to a PVE cluster node. Click on **Datacenter** on the left. Expand **HA** and click on **Groups**. Click **Create** in Groups and then name your HA group in **ID**. You will need to select your PVE nodes (at least two). 
 
 Official descriptions for the remaining options:
 
@@ -206,7 +206,7 @@ Official descriptions for the remaining options:
 </p>
 
 ## Add a virtual machine to the High Availability group:
-Login to a PVE cluster node. Click on **Datacenter** in the left. Select **HA** and click **Add** under Resources.
+Login to a PVE cluster node. Click on **Datacenter** on the left. Select **HA** and click **Add** under Resources.
 
 * VM: <VM ID> _typically 3 digits (e.g., 100)_
 * Group: amazing_group _your HA group you just created_
