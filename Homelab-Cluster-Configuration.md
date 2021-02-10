@@ -9,7 +9,7 @@ Use one of the following URLs to create a two node cluster:
 
 
 <p align="center">
-  <img width="600" src="https://raw.githubusercontent.com/h8pewou/homelab/main/images/homelab_pve_cluster_dashboard.png">
+  <img width="600" src="https://raw.githubusercontent.com/h8pewou/homelab/main/images/homelab_pve_cluster_dashboard.png"><br \>
   PVE Cluster Dashboard
 </p>
 
@@ -41,7 +41,7 @@ Setting up gluster for home use is very simple as long as you understand the fol
 * Gigabit shared connections may compromise the performance of your cluster file system. Dedicated multigig netowrking is strongly recommended. I've used a dedicated 2.5Gbe connection. To stay within the budget this had to be connected via USB 3. This is generally not recommended. Having that said, this still provides acceptable performance for home use, peaking around 300 MB/s.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/h8pewou/homelab/main/images/homelab_multigig_peak.png" width="600">
+  <img src="https://raw.githubusercontent.com/h8pewou/homelab/main/images/homelab_multigig_peak.png" width="600"><br \>
   Peak bandwidth during VM disk migration to GlusterFS
 </p>
 
@@ -185,7 +185,7 @@ Login to a PVE cluster node. Click on **Datacenter** on the left. Select **Stora
 
 Example:
 <p align="center">
-  <img src="https://raw.githubusercontent.com/h8pewou/homelab/main/images/homelab_pve_gluster_volume.png">
+  <img src="https://raw.githubusercontent.com/h8pewou/homelab/main/images/homelab_pve_gluster_volume.png"><br \>
   GlusterFS Volume Setup in PVE
 </p>
 
@@ -197,7 +197,7 @@ Once completed, you should see your first GlusterFS volume added to your PVE clu
 Creating a VM is straightforward, just select a GlusterFS volume during the initial wizard. Moving an existing VM is very simple as well, select the disk under **Hardware** and click **Move disk**, then select your GlusterFS volume.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/h8pewou/homelab/main/images/homelab_pve_vm_on_glusterfs.png">
+  <img src="https://raw.githubusercontent.com/h8pewou/homelab/main/images/homelab_pve_vm_on_glusterfs.png"><br \>
   GlusterFS disk setup in a PVE VM
 </p>
  
@@ -212,7 +212,7 @@ Official descriptions for the remaining options:
   * Resources bound to restricted groups may only run on nodes defined by the group. The resource will be placed in the stopped state if no group node member is online. Resources on unrestricted groups may run on any cluster node if all group members are offline, but they will migrate back as soon as a group member comes online. One can implement a preferred node behavior using an unrestricted group with only one member.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/h8pewou/homelab/main/images/homelab_pve_ha_group.png">
+  <img src="https://raw.githubusercontent.com/h8pewou/homelab/main/images/homelab_pve_ha_group.png"><br \>
   PVE High Availability Group Setup
 </p>
 
@@ -224,7 +224,7 @@ Login to a PVE cluster node. Click on **Datacenter** on the left. Select **HA** 
 * Comments: _it's a good practice to add the name of your VM here, thank me later_
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/h8pewou/homelab/main/images/homelab_pve_ha_add_vm.png">
+  <img src="https://raw.githubusercontent.com/h8pewou/homelab/main/images/homelab_pve_ha_add_vm.png"><br \>
   Adding a VM to a PVE High Availability Group
 </p>
 
