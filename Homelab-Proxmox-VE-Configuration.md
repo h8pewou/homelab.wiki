@@ -91,6 +91,3 @@ Many of these may be optional for you, the following descriptions may help:
 * **unattended-upgrades**: automatic installation of security upgrades.
 * **apt-listchanges**: package change history notification tool
 * **libelf-dev build-essential pve-headers-\`uname -r\`**: required to build new kernel modules. You can skip these if all your hardware is supported out of the box.
-
-
-![PVE Datacenter Dashboard](https://raw.githubusercontent.com/h8pewou/homelab/main/images/homelab_pve_cluster_dashboard.png)
