@@ -9,7 +9,7 @@ Use one of the following URLs to create a two node cluster:
 
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/h8pewou/homelab/main/images/homelab_pve_cluster_dashboard.png">
+  <img width="600" src="https://raw.githubusercontent.com/h8pewou/homelab/main/images/homelab_pve_cluster_dashboard.png">
   PVE Cluster Dashboard
 </p>
 
@@ -42,6 +42,7 @@ Setting up gluster for home use is very simple as long as you understand the fol
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/h8pewou/homelab/main/images/homelab_multigig_peak.png" width="600">
+  Peak bandwidth during VM disk migration to GlusterFS
 </p>
 
 * Self healing will take a long time, even if you use multiple threads (see instructions below).
@@ -185,6 +186,7 @@ Login to a PVE cluster node. Click on **Datacenter** on the left. Select **Stora
 Example:
 <p align="center">
   <img src="https://raw.githubusercontent.com/h8pewou/homelab/main/images/homelab_pve_gluster_volume.png">
+  GlusterFS Volume Setup in PVE
 </p>
 
 Once completed, you should see your first GlusterFS volume added to your PVE cluster. 
@@ -196,6 +198,7 @@ Creating a VM is straightforward, just select a GlusterFS volume during the init
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/h8pewou/homelab/main/images/homelab_pve_vm_on_glusterfs.png">
+  GlusterFS disk setup in a PVE VM
 </p>
  
 ## Create a PVE Cluster High Availability Group
@@ -210,6 +213,7 @@ Official descriptions for the remaining options:
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/h8pewou/homelab/main/images/homelab_pve_ha_group.png">
+  PVE High Availability Group Setup
 </p>
 
 ## Add a virtual machine to the High Availability group:
@@ -221,6 +225,7 @@ Login to a PVE cluster node. Click on **Datacenter** on the left. Select **HA** 
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/h8pewou/homelab/main/images/homelab_pve_ha_add_vm.png">
+  Adding a VM to a PVE High Availability Group
 </p>
 
 At this point you will want to learn more about the remainder of the options [here](https://pve.proxmox.com/pve-docs/chapter-ha-manager.html#_configuration). Understanding the states may be the most important to operate your cluster:
