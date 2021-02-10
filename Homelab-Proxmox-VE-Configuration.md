@@ -60,7 +60,19 @@ systemctl enable telegraf
 ```
 
 ## Enable InfluxDB metrics
-> TODO
+
+> Skip these steps if you do not plan to use InfluxDB. 
+
+Login to a PVE cluster node (i.e. the PVE instance which you will use to create the cluster). Click on **Datacenter** on the left and then click **Metric Server**. Click **Add** and then select **InfluxDB**.
+
+* Name: proxmox
+* Server: <IP ADDRESS OF YOUR INFLUXDB>
+* Enabled: True
+* Port: 8089
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/h8pewou/homelab/main/images/homelab_pve_metric_server.png">
+</p>
 
 ## Optional packages
 
