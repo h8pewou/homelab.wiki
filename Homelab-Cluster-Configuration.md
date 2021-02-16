@@ -1,3 +1,27 @@
+# Table of Contents
+- [High level design](#high-level-design)
+- [Corosync configuration steps](#corosync-configuration-steps)
+  * [Create a two node PVE cluster](#create-a-two-node-pve-cluster)
+  * [Add a quorum device](#add-a-quorum-device)
+- [Gluster configuration steps](#gluster-configuration-steps)
+  * [Before you begin](#before-you-begin)
+  * [Create a GlusterFS volume](#create-a-glusterfs-volume)
+    + [Execute on all Proxmox VE nodes:](#execute-on-all-proxmox-ve-nodes-)
+      - [Partition your target disk](#partition-your-target-disk)
+      - [Create a new filesystem on your partition](#create-a-new-filesystem-on-your-partition)
+      - [Mount the new filesystem](#mount-the-new-filesystem)
+      - [Ensure that you have the storage IP addresses added to your hosts file](#ensure-that-you-have-the-storage-ip-addresses-added-to-your-hosts-file)
+    + [Execute on one of the nodes](#execute-on-one-of-the-nodes)
+    + [Repeat these if you want to create further GlusterFS volumes](#repeat-these-if-you-want-to-create-further-glusterfs-volumes)
+  * [Add your GlusterFS volume to Proxmox VE](#add-your-glusterfs-volume-to-proxmox-ve)
+- [Create Highly Available Virtual Machines](#create-highly-available-virtual-machines)
+  * [Ensure that your VM is created or migrated to your GlusterFS volume](#ensure-that-your-vm-is-created-or-migrated-to-your-glusterfs-volume)
+  * [Create a PVE Cluster High Availability Group](#create-a-pve-cluster-high-availability-group)
+  * [Add a virtual machine to the High Availability group:](#add-a-virtual-machine-to-the-high-availability-group-)
+
+
+
+
 # High level design
 ![Homelab Cluster Design Diagram](https://raw.githubusercontent.com/h8pewou/homelab/main/images/homelab_cluster.PNG)
 
