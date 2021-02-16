@@ -198,10 +198,10 @@ Repeat these steps if you want to create further GlusterFS volumes: [Create a Gl
 ## Add your GlusterFS volume to Proxmox VE
 Login to a PVE cluster node. Click on **Datacenter** on the left. Select **Storage** under Datacenter. Click **Add** and select **GlusterFS**. Populate the following fields, then click **Add**:
 
-* ID: gluster_ssd0 _<-- this is how its going to be referenced under PVE storages, it does not have to match the volume name_
-* Server: pve-storage
-* Second Server: pve-lite-storage
-* Volume name: gluster_ssd0
+* ID: gluster_ssd0 _<-- this is how its going to be referenced under PVE storage, it does not have to match the volume name_
+* Server: pve-storage _<-- one of the cluster node's storage hostname_
+* Second Server: pve-lite-storage _<-- the other cluster node's storage hostname_
+* Volume name: gluster_ssd0 _<-- GlusterFS volume name_
 * Content: _select all relevant entries (select all if unsure)_
 * Nodes: All (no restrictions)
 * Enable: Checked
@@ -227,12 +227,12 @@ Creating a VM is straightforward, just select a GlusterFS volume during the init
 ## Create a PVE Cluster High Availability Group
 Login to a PVE cluster node. Click on **Datacenter** on the left. Expand **HA** and click on **Groups**. Click **Create** in Groups and then name your HA group in **ID**. You will need to select your PVE nodes (at least two). 
 
-Official descriptions for the remaining options:
+> Official descriptions for the remaining options:
 
-* nofailback: <boolean> (default = 0
-  * The CRM tries to run services on the node with the highest priority. If a node with higher priority comes online, the CRM migrates the service to that node. Enabling nofailback prevents that behavior.
-* restricted: <boolean> (default = 0)
-  * Resources bound to restricted groups may only run on nodes defined by the group. The resource will be placed in the stopped state if no group node member is online. Resources on unrestricted groups may run on any cluster node if all group members are offline, but they will migrate back as soon as a group member comes online. One can implement a preferred node behavior using an unrestricted group with only one member.
+> * nofailback: <boolean> (default = 0
+>   * The CRM tries to run services on the node with the highest priority. If a node with higher priority comes online, the CRM migrates the service to that node. Enabling nofailback prevents that behavior.
+> * restricted: <boolean> (default = 0)
+>   * Resources bound to restricted groups may only run on nodes defined by the group. The resource will be placed in the stopped state if no group node member is online. Resources on unrestricted groups may run on any cluster node if all group members are offline, but they will migrate back as soon as a group member comes online. One can implement a preferred node behavior using an unrestricted group with only one member.
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/h8pewou/homelab/main/images/homelab_pve_ha_group.png"><br \>
@@ -242,22 +242,24 @@ Official descriptions for the remaining options:
 ## Add a virtual machine to the High Availability group:
 Login to a PVE cluster node. Click on **Datacenter** on the left. Select **HA** and click **Add** under Resources.
 
-* VM: <VM ID> _typically 3 digits (e.g., 100)_
-* Group: amazing_group _your HA group you just created_
-* Comments: _it's a good practice to add the name of your VM here, thank me later_
+* VM: <VM ID> _<-- typically 3 digits (e.g., 100)_
+* Group: amazing_group _<-- name of the HA group you just created_
+* Comments: _<-- it's a good practice to add the hostname of your VM here, thank me later_
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/h8pewou/homelab/main/images/homelab_pve_ha_add_vm.png"><br \>
   Adding a VM to a PVE High Availability Group
 </p>
 
-At this point you will want to learn more about the remainder of the options [here](https://pve.proxmox.com/pve-docs/chapter-ha-manager.html#_configuration). Understanding the states may be the most important to operate your cluster:
+At this point you will want to learn more about the remainder of the options [here](https://pve.proxmox.com/pve-docs/chapter-ha-manager.html#_configuration). 
 
-* started
-  * The CRM tries to start the resource. Service state is set to started after successful start. On node failures, or when start fails, it tries to recover the resource. If everything fails, service state it set to error.
-* stopped
-  * The CRM tries to keep the resource in stopped state, but it still tries to relocate the resources on node failures.
-* disabled
-  * The CRM tries to put the resource in stopped state, but does not try to relocate the resources on node failures. The main purpose of this state is error recovery, because it is the only way to move a resource out of the error state.
-* ignored
-  * The resource gets removed from the manager status and so the CRM and the LRM do not touch the resource anymore. All Proxmox VE API calls affecting this resource will be executed, directly bypassing the HA stack. CRM commands will be thrown away while there source is in this state. The resource will not get relocated on node failures. 
+Understanding the states will be important when operating your cluster:
+
+> * started
+>   * The CRM tries to start the resource. Service state is set to started after successful start. On node failures, or when start fails, it tries to recover the resource. If everything fails, service state it set to error.
+> * stopped
+>   * The CRM tries to keep the resource in stopped state, but it still tries to relocate the resources on node failures.
+> * disabled
+>   * The CRM tries to put the resource in stopped state, but does not try to relocate the resources on node failures. The main purpose of this state is error recovery, because it is the only way to move a resource out of the error state.
+> * ignored
+>   * The resource gets removed from the manager status and so the CRM and the LRM do not touch the resource anymore. All Proxmox VE API calls affecting this resource will be executed, directly bypassing the HA stack. CRM commands will be thrown away while there source is in this state. The resource will not get relocated on node failures. 
