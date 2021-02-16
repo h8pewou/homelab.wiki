@@ -1,3 +1,17 @@
+# Table of Contents
+- [Proxmox VE Configuration](#proxmox-ve-configuration)
+  * [Installation](#installation)
+  * [Initial setup](#initial-setup)
+  * [Optional packages](#optional-packages)
+  * [Install Realtek 2.5G Ethernet driver](#install-realtek-25g-ethernet-driver)
+  * [Install Telegraf](#install-telegraf)
+    + [Add influx key and repository](#add-influx-key-and-repository)
+    + [Install and enable telegraf](#install-and-enable-telegraf)
+    + [Configure telegraf](#configure-telegraf)
+    + [Restart telegraf service](#restart-telegraf-service)
+  * [Enable InfluxDB metrics](#enable-influxdb-metrics)
+
+
 # Proxmox VE Configuration
 ## Installation
 Use the [official image](https://www.proxmox.com/en/downloads/category/iso-images-pve).
