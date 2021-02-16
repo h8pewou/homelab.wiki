@@ -163,7 +163,7 @@ Example:
 ```
 
 ### Execute on one of the nodes
-> TODO: Add thin arbiter instructions.
+> TODO: Add thin arbiter instructions. Further reading: [A 'Thin Arbiter' for glusterfs replication](https://archive.fosdem.org/2020/schedule/event/sds_gluster_thin_arbiter/attachments/slides/4110/export/events/attachments/sds_gluster_thin_arbiter/slides/4110/gluster_thin_arbiter_fosdem_2020.pdf) by [Ravishankar N](https://twitter.com/itisravi).
 
 Make sure that you have your new filesystem mounted on both of the nodes and execute the following commands on one of them:
 ``` bash
@@ -192,7 +192,6 @@ gluster volume set gluster_ssd0 cluster.shd-max-threads 4
 ```
 If you need further tuning to speed up self healing, head over to: [What is the best method to improve self heal performance on replicated or disperse volumes on Red Hat Gluster Storage? ](https://access.redhat.com/solutions/882233)
 
-Further reading: [A 'Thin Arbiter' for glusterfs replication](https://archive.fosdem.org/2020/schedule/event/sds_gluster_thin_arbiter/attachments/slides/4110/export/events/attachments/sds_gluster_thin_arbiter/slides/4110/gluster_thin_arbiter_fosdem_2020.pdf) by [Ravishankar N](https://twitter.com/itisravi).
 
 Repeat these steps if you want to create further GlusterFS volumes: [Create a GlusterFS volume](#create-a-glusterfs-volume)
 
