@@ -140,7 +140,7 @@ It should look similar to this:
 ```
 UUID=28b3506c-ebe4-4327-b1a4-61e76693cb9e /gluster/ssd0 xfs defaults 0 2
 ```
-Create a directory for your ne mount point and then mount it:
+Create a directory for your new mount point and then mount it:
 ``` bash
 mkdir -p /gluster/ssd0
 mount /gluster/ssd0
