@@ -186,16 +186,15 @@ Task Status of Volume gluster_ssd0
 There are no active volume tasks
 ```
 
-You may also want to set the self healing daemon max threads to more than 1. Here is an example for 4 threads:
+You may also want to set the self healing daemon max threads to more than 1. Running self healing on a single thread may result in significant performance penalties. Here is an example for 4 threads:
 ``` bash
 gluster volume set gluster_ssd0 cluster.shd-max-threads 4
 ```
 If you need further tuning to speed up self healing, head over to: [What is the best method to improve self heal performance on replicated or disperse volumes on Red Hat Gluster Storage? ](https://access.redhat.com/solutions/882233)
-> Failing to do this will result in (dramatically) longer self healing duration.
 
 Further reading: [A 'Thin Arbiter' for glusterfs replication](https://archive.fosdem.org/2020/schedule/event/sds_gluster_thin_arbiter/attachments/slides/4110/export/events/attachments/sds_gluster_thin_arbiter/slides/4110/gluster_thin_arbiter_fosdem_2020.pdf) by [Ravishankar N](https://twitter.com/itisravi).
 
-> Repeat these if you want to create further GlusterFS volumes: [Create a GlusterFS volume](#create-a-glusterfs-volume)
+Repeat these steps if you want to create further GlusterFS volumes: [Create a GlusterFS volume](#create-a-glusterfs-volume)
 
 ## Add your GlusterFS volume to Proxmox VE
 Login to a PVE cluster node. Click on **Datacenter** on the left. Select **Storage** under Datacenter. Click **Add** and select **GlusterFS**. Populate the following fields, then click **Add**:
