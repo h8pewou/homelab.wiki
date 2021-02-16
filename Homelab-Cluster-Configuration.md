@@ -12,7 +12,6 @@
       - [Mount the new filesystem](#mount-the-new-filesystem)
       - [Ensure that you have the storage IP addresses added to your hosts file](#ensure-that-you-have-the-storage-ip-addresses-added-to-your-hosts-file)
     + [Execute on one of the nodes](#execute-on-one-of-the-nodes)
-    + [Repeat these if you want to create further GlusterFS volumes](#repeat-these-if-you-want-to-create-further-glusterfs-volumes)
   * [Add your GlusterFS volume to Proxmox VE](#add-your-glusterfs-volume-to-proxmox-ve)
 - [Create Highly Available Virtual Machines](#create-highly-available-virtual-machines)
   * [Ensure that your VM is created or migrated to your GlusterFS volume](#ensure-that-your-vm-is-created-or-migrated-to-your-glusterfs-volume)
@@ -194,7 +193,7 @@ If you need further tuning to speed up self healing, head over to: [What is the 
 
 Further reading: [A 'Thin Arbiter' for glusterfs replication](https://archive.fosdem.org/2020/schedule/event/sds_gluster_thin_arbiter/attachments/slides/4110/export/events/attachments/sds_gluster_thin_arbiter/slides/4110/gluster_thin_arbiter_fosdem_2020.pdf) by [Ravishankar N](https://twitter.com/itisravi).
 
-### Repeat these if you want to create further GlusterFS volumes
+> Repeat these if you want to create further GlusterFS volumes: [Create a GlusterFS volume](#create-a-glusterfs-volume)
 
 ## Add your GlusterFS volume to Proxmox VE
 Login to a PVE cluster node. Click on **Datacenter** on the left. Select **Storage** under Datacenter. Click **Add** and select **GlusterFS**. Populate the following fields, then click **Add**:
