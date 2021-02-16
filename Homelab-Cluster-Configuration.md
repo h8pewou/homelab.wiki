@@ -158,7 +158,7 @@ Example:
 192.168.99.1 pve-storage
 192.168.99.2 pve-lite-storage
 # Thin arbiter and Quorum device
-# this host does not need to be on your storage network
+# this host may not need to be on your storage network
 192.168.84.86 nexbox
 ```
 
