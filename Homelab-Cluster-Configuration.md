@@ -164,13 +164,14 @@ Example:
 
 ### Execute on one of the nodes
 > TODO: Add thin arbiter instructions.
-Do you have your new filesystem mounted on both of the nodes? If yes, execute the following commands on one of them:
+
+Make sure that you have your new filesystem mounted on both of the nodes and execute the following commands on one of them:
 ``` bash
 gluster volume create gluster_ssd0 transport tcp replica 2 pve-storage:/gluster/ssd0 pve-lite-storage:/gluster/ssd0 force
 gluster volume start gluster_ssd0
 gluster volume status
 ```
-If everything went well you will see something similar to this:
+If everything went well, you will see something similar to this:
 ```
 Status of volume: gluster_ssd0
 Gluster process                             TCP Port  RDMA Port  Online  Pid
