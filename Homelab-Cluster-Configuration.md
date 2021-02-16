@@ -122,8 +122,9 @@ mkfs.xfs -f -i size=512 -L gluster_ssd0 /dev/sda1
 ```
 #### Mount the new filesystem
 
-Now that you have your new filesystem, add a new entry to your fstab and get it mounted:
-Get your partitions UUID
+Now that you have your new filesystem, add a new entry to your fstab and get it mounted.
+
+Get your partition's UUID:
 ``` bash
 blkid /dev/sda1
 ```
