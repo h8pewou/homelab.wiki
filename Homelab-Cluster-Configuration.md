@@ -227,7 +227,7 @@ Creating a VM is straightforward, just select a GlusterFS volume during the init
 ## Create a PVE Cluster High Availability Group
 Login to a PVE cluster node. Click on **Datacenter** on the left. Expand **HA** and click on **Groups**. Click **Create** in Groups and then name your HA group in **ID**. You will need to select your PVE nodes (at least two). 
 
-> Official descriptions for the remaining options:
+Official description for the remaining options:
 
 > * nofailback: <boolean> (default = 0
 >   * The CRM tries to run services on the node with the highest priority. If a node with higher priority comes online, the CRM migrates the service to that node. Enabling nofailback prevents that behavior.
