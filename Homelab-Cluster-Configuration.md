@@ -217,7 +217,10 @@ Once completed, you should see your first GlusterFS volume added to your PVE clu
 # Create Highly Available Virtual Machines
 
 ## Ensure that your VM is created or migrated to your GlusterFS volume
-Creating a VM is straightforward, just select a GlusterFS volume during the initial wizard. Moving an existing VM is very simple as well, select the disk under **Hardware** and click **Move disk**, then select your GlusterFS volume.
+
+Creating a VM using GlusterFS is fairly straightforward, just select a GlusterFS volume during the initial VM creation wizard. 
+
+Migrating an existing VM to GlusterFS is very simple as well, select the disk under **Hardware** and click **Move disk**, then select your GlusterFS volume.
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/h8pewou/homelab/main/images/homelab_pve_vm_on_glusterfs.png"><br \>
