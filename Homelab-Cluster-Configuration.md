@@ -98,9 +98,40 @@ Create a new partition on your disk:
 ``` bash
 fdisk /dev/sda
 ```
-Enter **g** to create a GPT partion table. Enter **n** for new partion, then select **p** for primary. Accept the default values for size and then enter **w** to writhe changes.
+Enter **g** to create a GPT partion table. Enter **n** for new partion and accept the default values for size to use the entire disk. Enter **w** to writhe changes.
+
+Example:
+
+```
+# fdisk /dev/sda
+
+Welcome to fdisk (util-linux 2.34).
+Changes will remain in memory only, until you decide to write them.
+Be careful before using the write command.
+
+Device does not contain a recognized partition table.
+The size of this disk is 3.7 TiB (4000787030016 bytes). DOS partition table format cannot be used on drives for volumes larger than 2199023255040 bytes for 512-byte sectors. Use GUID partition table format (GPT).
+
+Created a new DOS disklabel with disk identifier 0x6dad69de.
+
+Command (m for help): gpt
+Created a new GPT disklabel (GUID: 18443CD6-BB93-8943-A712-3FE35D21A6C8).
+
+Command (m for help): n
+Partition number (1-128, default 1): 
+First sector (2048-7814037134, default 2048): 
+Last sector, +/-sectors or +/-size{K,M,G,T,P} (2048-7814037134, default 7814037134): 
+
+Created a new partition 1 of type 'Linux filesystem' and of size 3.7 TiB.
+
+Command (m for help): w
+The partition table has been altered.
+Calling ioctl() to re-read partition table.
+```
+
 
 If everything goes well fdisk -l /dev/sda should display something like this:
+
 ```
 Disk /dev/sda: 447.1 GiB, 480103981056 bytes, 937703088 sectors
 Disk model: SPCC Solid State
