@@ -193,10 +193,24 @@ Example:
 192.168.84.86 nexbox
 ```
 
+#### Enable and start the glusterd service
+
+``` bash
+systemctl start glusterd
+systemctl enable glusterd
+```
+
 ### Execute on one of the nodes
 > TODO: Add thin arbiter instructions. Further reading: [A 'Thin Arbiter' for glusterfs replication](https://archive.fosdem.org/2020/schedule/event/sds_gluster_thin_arbiter/attachments/slides/4110/export/events/attachments/sds_gluster_thin_arbiter/slides/4110/gluster_thin_arbiter_fosdem_2020.pdf) by [Ravishankar N](https://twitter.com/itisravi).
 
+Run peer probe:
+``` bash
+gluster peer probe pve-lite-storage
+gluster peer probe pve-storage
+```
+
 Make sure that you have your new filesystem mounted on both of the nodes and execute the following commands on one of them:
+
 ``` bash
 gluster volume create gluster_ssd0 transport tcp replica 2 pve-storage:/gluster/ssd0 pve-lite-storage:/gluster/ssd0 force
 gluster volume start gluster_ssd0
